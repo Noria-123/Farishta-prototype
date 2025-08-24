@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-arrival Booking - Farishta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #fff;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .header {
+            background-color: #f44336;
+            color: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .back-button {
+            margin-right: 16px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .header h1 {
+            font-size: 20px;
+            font-weight: 500;
+        }
+        
+        .booking-container {
+            padding: 16px;
+            margin-bottom: 70px;
+        }
+        
+        .hospital-card {
+            padding: 16px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hospital-icon {
+            background-color: #e1f5fe;
+            color: #0288d1;
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .hospital-info h2 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .hospital-info p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .progress-indicator {
+            display: flex;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .progress-indicator::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+        
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            color: #9e9e9e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: 600;
+        }
+        
+        .progress-step.active .step-number {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .progress-step.completed .step-number {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .step-name {
+            font-size: 12px;
+            color: #9e9e9e;
+        }
+        
+        .progress-step.active .step-name {
+            color: #f44336;
+            font-weight: 500;
+        }
+        
+        .progress-step.completed .step-name {
+            color: #4CAF50;
+            font-weight: 500;
+        }
+        
+        .form-section {
+            margin-bottom: 24px;
+        }
+        
+        .form-section h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #f44336;
+        }
+        
+        .select-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 16px;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .radio-option {
+            flex: 1;
+            min-width: 100px;
+        }
+        
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+        
+        .radio-option label {
+            display: block;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .radio-option input[type="radio"]:checked + label {
+            background-color: #ffebee;
+            border-color: #f44336;
+            color: #f44336;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-primary {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .emergency-icon {
+            width: 18px;
+            height: 18px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+        
+        .patient-photo-upload {
+            border: 2px dashed #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .upload-icon {
+            font-size: 32px;
+            color: #bbb;
+            margin-bottom: 8px;
+        }
+        
+        .upload-text {
+            font-size: 14px;
+            color: #888;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #777;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item.active {
+            color: #e74c3c;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-button" onclick="window.history.back()">←</button>
+            <h1>Pre-arrival Booking</h1>
+        </div>
+        
+        <div class="booking-container">
+            <!-- Hospital Information -->
+            <div class="hospital-card">
+                <div class="hospital-icon">🏥</div>
+                <div class="hospital-info">
+                    <h2>Advance ENT Hospital</h2>
+                    <p>2.5 km away • 10 min ETA</p>
+                </div>
+            </div>
+            
+            <!-- Progress Tracker -->
+            <div class="progress-indicator">
+                <div class="progress-step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-name">Select</div>
+                </div>
+                <div class="progress-step active">
+                    <div class="step-number">2</div>
+                    <div class="step-name">Details</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">3</div>
+                    <div class="step-name">Confirm</div>
+                </div>
+            </div>
+            
+            <!-- Form -->
+            <form id="pre-arrival-form">
+                <!-- Patient Information -->
+                <div class="form-section">
+                    <h3>Patient Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="patient-name">Full Name</label>
+                        <input type="text" id="patient-name" class="form-control" placeholder="Enter patient's full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patient-age">Age</label>
+                        <input type="number" id="patient-age" class="form-control" placeholder="Enter age" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="gender-male" name="gender" value="male">
+                                <label for="gender-male">Male</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="gender-female" name="gender" value="female">
+                                <label for="gender-female">Female</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="gender-other" name="gender" value="other">
+                                <label for="gender-other">Other</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patient-phone">Contact Number</label>
+                        <input type="tel" id="patient-phone" class="form-control" placeholder="Enter phone number" required>
+                    </div>
+                </div>
+                
+                <!-- Emergency Details -->
+                <div class="form-section">
+                    <h3>Emergency Details</h3>
+                    
+                    <div class="form-group">
+                        <label for="emergency-type">Emergency Type</label>
+                        <select id="emergency-type" class="select-control" required>
+                            <option value="">Select emergency type</option>
+                            <option value="accident">Accident/Trauma</option>
+                            <option value="cardiac">Cardiac Issue</option>
+                            <option value="respiratory">Respiratory Problem</option>
+                            <option value="bleeding">Severe Bleeding</option>
+                            <option value="burn">Burns</option>
+                            <option value="fracture">Fracture/Bone Injury</option>
+                            <option value="neurological">Neurological Emergency</option>
+                            <option value="other">Other Emergency</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Urgency Level</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="urgency-moderate" name="urgency" value="moderate">
+                                <label for="urgency-moderate">Moderate</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="urgency-urgent" name="urgency" value="urgent">
+                                <label for="urgency-urgent">Urgent</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="urgency-critical" name="urgency" value="critical">
+                                <label for="urgency-critical">Critical</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="symptoms">Current Symptoms</label>
+                        <textarea id="symptoms" class="form-control" placeholder="Describe current symptoms and condition" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Patient Photo (Optional)</label>
+                        <div class="patient-photo-upload" onclick="document.getElementById('file-upload').click()">
+                            <div class="upload-icon">📷</div>
+                            <div class="upload-text">Tap to upload a photo of the injury or condition</div>
+                            <input type="file" id="file-upload" style="display: none" accept="image/*">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Medical History -->
+                <div class="form-section">
+                    <h3>Medical History</h3>
+                    
+                    <div class="form-group">
+                        <label>Existing Conditions</label>
+                        <div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="condition-diabetes" name="conditions[]" value="diabetes">
+                                <label for="condition-diabetes">Diabetes</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="condition-hypertension" name="conditions[]" value="hypertension">
+                                <label for="condition-hypertension">Hypertension</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="condition-heart" name="conditions[]" value="heart">
+                                <label for="condition-heart">Heart Disease</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="condition-asthma" name="conditions[]" value="asthma">
+                                <label for="condition-asthma">Asthma</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="condition-other" name="conditions[]" value="other">
+                                <label for="condition-other">Other</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="allergies">Allergies</label>
+                        <input type="text" id="allergies" class="form-control" placeholder="List any allergies">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="current-medications">Current Medications</label>
+                        <input type="text" id="current-medications" class="form-control" placeholder="List any current medications">
+                    </div>
+                </div>
+                
+                <!-- Additional Details -->
+                <div class="form-group">
+                    <label for="additional-info">Additional Information</label>
+                    <textarea id="additional-info" class="form-control" placeholder="Any other details that may help the medical team"></textarea>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="window.history.back()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Continue</button>
+                </div>
+            </form>
+        </div>
+
+        <nav>
+            <div class="nav-item" onclick="navigateToPage('index.html')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item active">
+                <i class="fas fa-calendar-check"></i>
+                <span>Pre-booking</span>
+            </div>
+            <div class="nav-item" onclick="navigateToPage('history.html')">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </div>
+            <div class="nav-item" onclick="navigateToPage('profile.html')">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </nav>
+    </div>
+    
+    <script>
+        // navigate to page
+        function navigateToPage(page) {
+            window.location.href = page;
+        }
+
+        // form submission
+        document.getElementById('pre-arrival-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value) {
+                    field.style.borderColor = '#f44336';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+            
+            if (!isValid) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // In a real app, you would send this data to your server
+            // For demonstration, we'll simulate going to the confirmation page
+            alert('Booking information submitted! Proceeding to confirmation.');
+            
+            // Navigate to confirmation page (in a real app)
+            // window.location.href = 'booking-confirmation.html';
+        });
+        
+        // Handle file upload preview
+        document.getElementById('file-upload').addEventListener('change', function(e) {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const uploadDiv = document.querySelector('.patient-photo-upload');
+                    uploadDiv.innerHTML = '';
+                    uploadDiv.style.padding = '0';
+                    
+                    const img = document.createElement('img');
+                    img.src = event.target.result;
+                    img.style.width = '100%';
+                    img.style.borderRadius = '4px';
+                    img.style.maxHeight = '150px';
+                    img.style.objectFit = 'cover';
+                    
+                    uploadDiv.appendChild(img);
+                    
+                    // Add option to remove the image
+                    const removeBtn = document.createElement('button');
+                    removeBtn.innerHTML = 'Remove';
+                    removeBtn.style.position = 'absolute';
+                    removeBtn.style.bottom = '10px';
+                    removeBtn.style.right = '10px';
+                    removeBtn.style.padding = '5px 10px';
+                    removeBtn.style.background = 'rgba(0,0,0,0.5)';
+                    removeBtn.style.color = 'white';
+                    removeBtn.style.border = 'none';
+                    removeBtn.style.borderRadius = '4px';
+                    
+                    removeBtn.addEventListener('click', function(evt) {
+                        evt.stopPropagation();
+                        const uploadDiv = document.querySelector('.patient-photo-upload');
+                        uploadDiv.innerHTML = '';
+                        uploadDiv.style.padding = '20px';
+                        
+                        const icon = document.createElement('div');
+                        icon.className = 'upload-icon';
+                        icon.textContent = '📷';
+                        
+                        const text = document.createElement('div');
+                        text.className = 'upload-text';
+                        text.textContent = 'Tap to upload a photo of the injury or condition';
+                        
+                        uploadDiv.appendChild(icon);
+                        uploadDiv.appendChild(text);
+                        
+                        document.getElementById('file-upload').value = '';
+                    });
+                    
+                    uploadDiv.appendChild(removeBtn);
+                };
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+        
+        // Dynamically show/hide fields based on emergency type
+        document.getElementById('emergency-type').addEventListener('change', function() {
+            const selectedValue = this.value;
+            
+            // You could show/hide specific fields based on the emergency type
+            // For example:
+            if (selectedValue === 'accident') {
+                // Show accident-specific fields
+                // document.getElementById('accident-details').style.display = 'block';
+            } else {
+                // Hide accident-specific fields
+                // document.getElementById('accident-details').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

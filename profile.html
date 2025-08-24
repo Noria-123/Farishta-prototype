@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Farishta</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0;
+            min-height: 100vh;
+            position: relative;
+            background-color: white;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #e74c3c;
+            padding: 15px 20px;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .logout-btn {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        /* Profile Card */
+        .profile-card {
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #888;
+            margin-right: 20px;
+            position: relative;
+        }
+        
+        .edit-avatar {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 24px;
+            height: 24px;
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .profile-details {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 3px;
+        }
+        
+        .edit-profile-btn {
+            background-color: #f0f0f0;
+            color: #333;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .edit-profile-btn i {
+            margin-right: 5px;
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: 20px;
+        }
+        
+        .section-header {
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #444;
+            background-color: #f5f7fa;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-header-action {
+            color: #e74c3c;
+            font-size: 14px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        
+        /* Medical Info Section */
+        .info-list {
+            padding: 0 20px;
+        }
+        
+        .info-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-size: 16px;
+            color: #333;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            color: #777;
+            text-align: right;
+            font-weight: 500;
+        }
+        
+        .info-edit {
+            color: #e74c3c;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        
+        /* Emergency Contacts */
+        .contact-card {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-card:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .contact-relation {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 3px;
+        }
+        
+        .contact-phone {
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .contact-actions {
+            display: flex;
+        }
+        
+        .contact-action {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .call-action {
+            background-color: #e7f4e4;
+            color: #27ae60;
+        }
+        
+        .message-action {
+            background-color: #e8f4f8;
+            color: #3498db;
+        }
+        
+        /* Recent Activities */
+        .activity-card {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .activity-card:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .activity-date {
+            font-size: 14px;
+            color: #888;
+        }
+        
+        .activity-details {
+            font-size: 14px;
+            color: #555;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #777;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item.active {
+            color: #e74c3c;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="header-title">My Profile</h1>
+            <div class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+        </header>
+        
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+                <div class="edit-avatar" onclick="editAvatar()">
+                    <i class="fas fa-camera"></i>
+                </div>
+            </div>
+            <div class="profile-info">
+                <h2 class="profile-name">John Doe</h2>
+                <p class="profile-details">+91 98765 43210</p>
+                <p class="profile-details">johndoe@example.com</p>
+                <button class="edit-profile-btn" onclick="editProfile()">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-header">
+                <span>Medical Information</span>
+                <span class="section-header-action" onclick="addMedicalInfo()">+ Add</span>
+            </div>
+            <div class="info-list">
+                <div class="info-item">
+                    <div class="info-label">Blood Group</div>
+                    <div class="info-value">
+                        B+ <i class="fas fa-pen info-edit" onclick="editInfo('blood')"></i>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Allergies</div>
+                    <div class="info-value">
+                        Penicillin <i class="fas fa-pen info-edit" onclick="editInfo('allergies')"></i>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Medical Conditions</div>
+                    <div class="info-value">
+                        Asthma <i class="fas fa-pen info-edit" onclick="editInfo('conditions')"></i>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Current Medications</div>
+                    <div class="info-value">
+                        None <i class="fas fa-pen info-edit" onclick="editInfo('medications')"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-header">
+                <span>Emergency Contacts</span>
+                <span class="section-header-action" onclick="addContact()">+ Add</span>
+            </div>
+            <div class="contact-card">
+                <div class="contact-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="contact-info">
+                    <h3 class="contact-name">Jane Doe</h3>
+                    <p class="contact-relation">Spouse</p>
+                    <p class="contact-phone">+91 98765 12345</p>
+                </div>
+                <div class="contact-actions">
+                    <div class="contact-action call-action" onclick="callContact('Jane Doe')">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-action message-action" onclick="messageContact('Jane Doe')">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="contact-info">
+                    <h3 class="contact-name">Robert Smith</h3>
+                    <p class="contact-relation">Brother</p>
+                    <p class="contact-phone">+91 87654 56789</p>
+                </div>
+                <div class="contact-actions">
+                    <div class="contact-action call-action" onclick="callContact('Robert Smith')">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-action message-action" onclick="messageContact('Robert Smith')">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section" style="margin-bottom: 70px;">
+            <div class="section-header">
+                <span>Recent Activity</span>
+                <span class="section-header-action" onclick="viewAllActivity()">View All</span>
+            </div>
+            <div class="activity-card">
+                <div class="activity-header">
+                    <div class="activity-title">Hospital Visit</div>
+                    <div class="activity-date">Mar 12, 2025</div>
+                </div>
+                <div class="activity-details">
+                    Visited City Medical Center for regular checkup
+                </div>
+            </div>
+            <div class="activity-card">
+                <div class="activity-header">
+                    <div class="activity-title">Prescription Renewal</div>
+                    <div class="activity-date">Mar 24, 2025</div>
+                </div>
+                <div class="activity-details">
+                    Visited City Medical Center for regular checkup
+                </div>
+            </div>
+        </div>
+
+        
+        <nav>
+            <div class="nav-item" onclick="navigateToPage('index.html')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="navigateToPage('prearrival-booking.html')">
+                <i class="fas fa-calendar-check"></i>
+                <span>Pre-booking</span>
+            </div>
+            <div class="nav-item" onclick="navigateToPage('history.html')">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </div>
+            <div class="nav-item active">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </nav>
+
+    </div>
+
+    <script>
+        // navigate to page
+        function navigateToPage(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>
+

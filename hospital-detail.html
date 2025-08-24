@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Detail - Farishta</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0;
+            position: relative;
+            background-color: white;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .hospital-header {
+            position: relative;
+            height: 200px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("/api/placeholder/480/200");
+            background-size: cover;
+            opacity: 0.3;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 10;
+        }
+        
+        .back-btn:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .hospital-title {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hospital-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .hospital-address {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Quick Info */
+        .quick-info {
+            display: flex;
+            background-color: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            border-right: 1px solid #eee;
+        }
+        
+        .info-item:last-child {
+            border-right: none;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .info-value.available {
+            color: #2ecc71;
+        }
+        
+        .info-value.busy {
+            color: #f39c12;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            padding: 15px 20px;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .primary-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+        }
+        
+        .secondary-btn {
+            background-color: white;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        /* Doctor List */
+        .doctor-list-section {
+            padding: 20px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .refresh-btn {
+            background-color: transparent;
+            border: none;
+            color: #e74c3c;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .doctor-card {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .doctor-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #777;
+        }
+        
+        .doctor-info {
+            flex: 1;
+        }
+        
+        .doctor-name {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+        
+        .doctor-specialty {
+            font-size: 14px;
+            color: #777;
+        }
+        
+        .doctor-status {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .doctor-status.available {
+            color: #2ecc71;
+        }
+        
+        .doctor-status.busy {
+            color: #f39c12;
+        }
+        
+        /* Services */
+        .services-section {
+            padding: 20px;
+        }
+        
+        .service-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .service-tag {
+            background-color: #f1f1f1;
+            color: #444;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        /* Pre-Arrival Form */
+        .pre-arrival-section {
+            padding: 20px;
+            background-color: #f9f9f9;
+            margin: 0 20px 70px;
+            border-radius: 12px;
+        }
+        
+        .pre-arrival-form {
+            margin-top: 15px;
+        }
+        
+        .form-field {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        textarea.form-input {
+            height: 100px;
+            resize: none;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .emergency-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .emergency-check input {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #777;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item.active {
+            color: #e74c3c;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hospital-header">
+            <div class="header-bg"></div>
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="hospital-title">
+                <h1 class="hospital-name">Advance Neuro Hospital</h1>
+                <p class="hospital-address">Kavi Raman Path, Boring Rd, Nageshwar Colony, Patna</p>
+            </div>
+        </div>
+        
+        <div class="quick-info">
+            <div class="info-item">
+                <span class="info-label">DISTANCE</span>
+                <span class="info-value">1.9 km</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">TRAVEL TIME</span>
+                <span class="info-value">5 min</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">DOCTOR STATUS</span>
+                <span class="info-value available">Available</span>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="action-btn primary-btn" onclick="navigateToPage('navigation.html')">
+                <i class="fas fa-directions"></i> Navigate
+            </button>
+            <button class="action-btn secondary-btn" onclick="callHospital('09304996619')">
+                <i class="fas fa-phone"></i> Call
+            </button>
+        </div>
+        
+        <div class="doctor-list-section">
+            <div class="section-title">
+                <span>Available Doctors</span>
+                <button class="refresh-btn" onclick="refreshDoctors()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            
+            <div class="doctor-card">
+                <div class="doctor-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="doctor-info">
+                    <h3 class="doctor-name">Dr. Sarah Johnson</h3>
+                    <p class="doctor-specialty">Emergency Medicine</p>
+                </div>
+                <div class="doctor-status available">
+                    <i class="fas fa-circle"></i> Available
+                </div>
+            </div>
+            
+            <div class="doctor-card">
+                <div class="doctor-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="doctor-info">
+                    <h3 class="doctor-name">Dr. Mark Thompson</h3>
+                    <p class="doctor-specialty">General Practitioner</p>
+                </div>
+                <div class="doctor-status available">
+                    <i class="fas fa-circle"></i> Available
+                </div>
+            </div>
+            
+            <div class="doctor-card">
+                <div class="doctor-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="doctor-info">
+                    <h3 class="doctor-name">Dr. Lisa Chen</h3>
+                    <p class="doctor-specialty">Cardiologist</p>
+                </div>
+                <div class="doctor-status busy">
+                    <i class="fas fa-circle"></i> Busy (15 min)
+                </div>
+            </div>
+        </div>
+        
+        <div class="services-section">
+            <div class="section-title">Available Services</div>
+            <div class="service-list">
+                <div class="service-tag">Emergency Room</div>
+                <div class="service-tag">X-Ray</div>
+                <div class="service-tag">CT Scan</div>
+                <div class="service-tag">Laboratory</div>
+                <div class="service-tag">Cardiology</div>
+                <div class="service-tag">Neurology</div>
+                <div class="service-tag">Orthopedics</div>
+            </div>
+        </div>
+        
+        <div class="pre-arrival-section">
+            <div class="section-title">Pre-Arrival Notification</div>
+            <p>Notify the hospital about your condition before arrival to reduce waiting time.</p>
+            
+            <form class="pre-arrival-form" onsubmit="submitPreArrival(event)">
+                <div class="emergency-check">
+                    <input type="checkbox" id="emergency-check">
+                    <label for="emergency-check">This is an emergency</label>
+                </div>
+                
+                <div class="form-field">
+                    <label class="form-label" for="patient-name">Patient Name</label>
+                    <input type="text" id="patient-name" class="form-input" placeholder="Enter patient name">
+                </div>
+                
+                <div class="form-field">
+                    <label class="form-label" for="condition">Medical Condition</label>
+                    <textarea id="condition" class="form-input" placeholder="Briefly describe your condition"></textarea>
+                </div>
+                
+                <div class="form-field">
+                    <label class="form-label" for="arrival-time">Expected Arrival Time</label>
+                    <input type="time" id="arrival-time" class="form-input">
+                </div>
+                
+                <button type="submit" class="submit-btn">Send Pre-Arrival Notification</button>
+            </form>
+        </div>
+
+        <nav>
+            <div class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="navigateToPage('prearrival-booking.html')">
+                <i class="fas fa-calendar-check"></i>
+                <span>Pre-booking</span>
+            </div>
+            <div class="nav-item" onclick="navigateToPage('history.html')">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </div>
+            <div class="nav-item" onclick="navigateToPage('profile.html')">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        // Go back to previous page
+        function goBack() {
+            window.history.back();
+        }
+        
+        // Navigate to hospital using maps
+        function navigateToHospital() {
+            window.location.href = "navigation.html?id=1";
+        }
+
+        // Navigate to other pages
+        function navigateToPage(page) {
+            window.location.href = page;
+        }
+        
+        // Call hospital
+        function callHospital(number) {
+            // In a real app, this would open the phone dialer with hospital number
+            window.location.href = "tel:" + number;
+        }
+        
+        // Refresh doctor list
+        function refreshDoctors() {
+            // In a real app, this would fetch updated doctor availability data
+            const refreshBtn = document.querySelector('.refresh-btn i');
+            refreshBtn.classList.add('fa-spin');
+            
+            setTimeout(() => {
+                refreshBtn.classList.remove('fa-spin');
+                alert("Doctor information updated!");
+            }, 1500);
+        }
+        
+        // Submit pre-arrival form
+        function submitPreArrival(event) {
+            event.preventDefault();
+            // In a real app, this would send data to the hospital's system
+            
+            const patientName = document.getElementById('patient-name').value;
+            const condition = document.getElementById('condition').value;
+            const arrivalTime = document.getElementById('arrival-time').value;
+            const isEmergency = document.getElementById('emergency-check').checked;
+
+            // Basic validation
+            if (!patientName || !condition || !arrivalTime) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // In a real app, this would be an API call
+            console.log('Pre-arrival notification:', {
+                patientName,
+                condition,
+                arrivalTime,
+                isEmergency
+            });
+
+            // Show success message
+            alert('Pre-arrival notification sent successfully!');
+
+            // Reset form
+            event.target.reset();
+        }
+
+    </script>
+</body>
+</html>

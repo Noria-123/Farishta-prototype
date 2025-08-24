@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Mode - Farishta</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            background-color: #e74b3c;
+            color: white;
+            max-width: 480px;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        .emergency-header {
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        .emergency-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .pulse {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            animation: pulse 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pulse i {
+            font-size: 40px;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255,255,255,0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 30px rgba(255,255,255,0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255,255,255,0);
+            }
+        }
+        
+        /* Actions */
+        .emergency-actions {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        
+        .action-btn {
+            background-color: white;
+            color: #e74c3c;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .action-label {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        /* Hospital List */
+        .emergency-hospitals {
+            background-color: white;
+            padding: 20px;
+            margin-top: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        
+        .emergency-hospitals h2 {
+            color: #444;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .emergency-hospital-card {
+            background-color: #f8f8f8;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .emergency-hospital-card:hover {
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .emergency-hospital-info {
+            flex: 1;
+        }
+        
+        .emergency-hospital-name {
+            color: #333;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .emergency-hospital-address {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .emergency-hospital-status {
+            display: flex;
+            align-items: center;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .emergency-hospital-badge {
+            background-color: #2ecc71;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        
+        .emergency-hospital-waiting {
+            background-color: #f39c12;
+        }
+        
+        .emergency-hospital-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .emergency-hospital-distance {
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .emergency-hospital-go {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .emergency-hospital-go:hover {
+            background-color: #c0392b;
+            transform: scale(1.05);
+        }
+        
+        /* Back Button */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+        }
+        
+        .back-btn:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #777;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item.active {
+            color: #e74c3c;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <button class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        
+        <div class="emergency-header">
+            <h1>Emergency Mode</h1>
+            <div class="pulse">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <p>Finding available doctors near you...</p>
+        </div>
+        
+        <div class="emergency-actions">
+            <div>
+                <button class="action-btn" onclick="callAmbulance()">
+                    <i class="fas fa-ambulance"></i>
+                </button>
+                <div class="action-label">Call Ambulance</div>
+            </div>
+            <div>
+                <button class="action-btn" onclick="callEmergency()">
+                    <i class="fas fa-phone"></i>
+                </button>
+                <div class="action-label">Call Emergency</div>
+            </div>
+            <div>
+                <button class="action-btn" onclick="shareLocation()">
+                    <i class="fas fa-share-alt"></i>
+                </button>
+                <div class="action-label">Share Location</div>
+            </div>
+        </div>
+        
+        <div class="emergency-hospitals">
+            <h2>Nearest Available Hospitals</h2>
+            
+            <div class="emergency-hospital-card">
+                <div class="emergency-hospital-info">
+                    <h3 class="emergency-hospital-name">Advance ENT Hospital</h3>
+                    <p class="emergency-hospital-address">123 Healthcare Avenue, City</p>
+                    <div class="emergency-hospital-status">
+                        <span class="emergency-hospital-badge">Available Now</span>
+                        <span>Emergency Room Ready</span>
+                    </div>
+                </div>
+                <div class="emergency-hospital-actions">
+                    <div class="emergency-hospital-distance">1.2 km (5 min)</div>
+                    <button class="emergency-hospital-go" onclick="navigateToHospital(1)">
+                        GO NOW
+                    </button>
+                </div>
+            </div>
+            
+            <div class="emergency-hospital-card">
+                <div class="emergency-hospital-info">
+                    <h3 class="emergency-hospital-name">Metro Healthcare</h3>
+                    <p class="emergency-hospital-address">456 Medical Parkway, Metro</p>
+                    <div class="emergency-hospital-status">
+                        <span class="emergency-hospital-badge emergency-hospital-waiting">10 min wait</span>
+                        <span>3 patients ahead</span>
+                    </div>
+                </div>
+                <div class="emergency-hospital-actions">
+                    <div class="emergency-hospital-distance">2.5 km (12 min)</div>
+                    <button class="emergency-hospital-go" onclick="navigateToHospital(2)">
+                        GO NOW
+                    </button>
+                </div>
+            </div>
+            
+            <div class="emergency-hospital-card">
+                <div class="emergency-hospital-info">
+                    <h3 class="emergency-hospital-name">Northern General Hospital</h3>
+                    <p class="emergency-hospital-address">789 Health Street, Northside</p>
+                    <div class="emergency-hospital-status">
+                        <span class="emergency-hospital-badge">Available Now</span>
+                        <span>Emergency Room Ready</span>
+                    </div>
+                </div>
+                <div class="emergency-hospital-actions">
+                    <div class="emergency-hospital-distance">3.1 km (15 min)</div>
+                    <button class="emergency-hospital-go" onclick="navigateToHospital(3)">
+                        GO NOW
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="navigateToPage('prearrival-booking.html')">
+                <i class="fas fa-calendar-check"></i>
+                <span>Pre-booking</span>
+            </div>
+            <div class="nav-item" onclick="navigateToPage('history.html')">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </div>
+            <div class="nav-item" onclick="navigateToPage('profile.html')">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        // Navigate back to home page
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+        
+        // Call ambulance
+        function callAmbulance() {
+            // In a real app, this would trigger a call to emergency services
+            alert("Calling ambulance service...");
+        }
+        
+        // Call emergency number
+        function callEmergency() {
+            // In a real app, this would trigger a call to emergency number
+            alert("Calling emergency number...");
+        }
+        
+        // Share location
+        function shareLocation() {
+            // In a real app, this would share the user's location with emergency contacts
+            alert("Sharing your location with emergency contacts...");
+        }
+        
+        // Navigate to selected hospital
+        function navigateToHospital(id) {
+            // In a real app, this would navigate to turn-by-turn directions
+            window.location.href = `navigation.html?id=${id}&emergency=true`;
+        }
+        
+        // Simulate loading nearby hospitals
+        window.onload = function() {
+            // In a real app, this would fetch real-time data from your backend
+            setTimeout(function() {
+                document.querySelector('.pulse').style.animation = 'none';
+                document.querySelector('.emergency-header p').textContent = 'Available doctors found';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
